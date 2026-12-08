@@ -6,6 +6,7 @@
 - Herencia: LoteRefrigerado y LoteSeco heredan de Lote.
 - Polimorfismo: cada subclase implementa a su manera calcular_estado() y tipo.
 """
+import math
 from abc import ABC, abstractmethod
 from datetime import date
 
@@ -40,8 +41,8 @@ class Lote(ABC):
         self.producto = producto            # usa el setter (valida)
         self.__stock = _validar_entero_positivo(cantidad, "La cantidad")
         precio = float(precio)
-        if precio <= 0:
-            raise DatoInvalidoError("El precio debe ser mayor a 0.")
+        if not math.isfinite(precio) or precio <= 0:
+            raise DatoInvalidoError("El precio debe ser un número finito mayor a 0.")
         if not isinstance(fecha_vencimiento, date):
             raise DatoInvalidoError("La fecha de vencimiento no es válida.")
         self.__precio_original = round(precio, 2)

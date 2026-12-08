@@ -1,6 +1,6 @@
 """Menú de consola de TamboAlert (HU07) y lectura validada de datos."""
 from datetime import datetime
-
+import math 
 from .estrategias import ALERTA, OPTIMO, URGENTE, VENCIDO
 from .excepciones import DatoInvalidoError, TamboAlertError
 from .fabrica import LoteFactory
@@ -37,7 +37,7 @@ def leer_decimal(mensaje):
     while True:
         try:
             valor = float(input(mensaje).replace(",", "."))
-            if valor <= 0:
+            if not math.isfinite(valor) or valor <= 0:
                 raise ValueError
             return valor
         except ValueError:
