@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+lotes_tamboalert.json
+reporte_tamboalert_*.csv
